@@ -15,7 +15,7 @@ public record MetadataPointer(PublicKey authority, PublicKey metadataAddress) im
       return null;
     }
     final var authority = readPubKey(data, offset);
-    final var metadataAddress = readPubKey(data, offset);
+    final var metadataAddress = readPubKey(data, offset + PUBLIC_KEY_LENGTH);
     return new MetadataPointer(authority, metadataAddress);
   }
 
@@ -31,6 +31,8 @@ public record MetadataPointer(PublicKey authority, PublicKey metadataAddress) im
 
   @Override
   public int write(final byte[] data, final int offset) {
-    throw new UnsupportedOperationException("TODO");
+    authority.write(data, offset);
+    metadataAddress.write(data, offset + PUBLIC_KEY_LENGTH);
+    return BYTES;
   }
 }

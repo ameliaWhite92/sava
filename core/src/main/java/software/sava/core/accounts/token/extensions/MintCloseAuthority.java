@@ -8,6 +8,8 @@ import static software.sava.core.accounts.PublicKey.readPubKey;
 
 public record MintCloseAuthority(PublicKey closeAuthority) implements TokenExtension {
 
+  public static final int BYTES = PUBLIC_KEY_LENGTH;
+
   public static MintCloseAuthority read(final byte[] data, final int offset) {
     if (data == null || data.length == 0) {
       return null;
@@ -23,11 +25,12 @@ public record MintCloseAuthority(PublicKey closeAuthority) implements TokenExten
 
   @Override
   public int l() {
-    return PUBLIC_KEY_LENGTH;
+    return BYTES;
   }
 
   @Override
   public int write(final byte[] data, final int offset) {
-    throw new UnsupportedOperationException("TODO");
+    closeAuthority.write(data, offset);
+    return BYTES;
   }
 }
