@@ -5,7 +5,7 @@ import systems.comodal.jsoniter.JsonIterator;
 import java.net.http.HttpResponse;
 import java.util.function.Function;
 
-final class JsonRpcResultResponseParser<R> extends BaseJsonRpcResponseParser<R> {
+final class JsonRpcResultResponseParser<R> extends BaseGenericJsonRpcResponseParser<R> {
 
   private final Function<JsonIterator, R> parser;
 
